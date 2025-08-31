@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>— 𝙋𝙍𝙊𝙁𝙀𝙎𝙎𝙊𝙍-𝙋𝘼𝙍𝙄</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00c853;
+            --secondary: #1b5e20;
+            --dark: #000000;
+            --light: #e0e0e0;
+            --accent: #76ff03;
+            --card-bg: rgba(0, 0, 0, 0.7);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: var(--dark);
+            position: relative;
+        }
+        
+        /* Background image with overlay */
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: url('https://i.ibb.co/fYSCFkP/b.jpg') center/cover no-repeat;
+            opacity: 0.3;
+        }
+        
+        /* Animated green matrix overlay */
+        .matrix-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: rgba(0, 0, 0, 0.7);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 0 10px rgba(118, 255, 3, 0.5);
+        }
+        
+        .logo span {
+            color: var(--light);
+        }
+        
+        .welcome-section {
+            text-align: center;
+            padding: 40px 0;
+        }
+        
+        .welcome-message {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: var(--accent);
+            text-shadow: 0 0 10px rgba(118, 255, 3, 0.5);
+            letter-spacing: 1px;
+        }
+        
+        .welcome-message span {
+            color: white;
+        }
+        
+        .access-message {
+            font-size: 18px;
+            margin-bottom: 40px;
+            color: rgba(224, 224, 224, 0.8);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+        
+        .owner-info {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        
+        .owner-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 2px solid var(--accent);
+            box-shadow: 0 0 15px rgba(118, 255, 3, 0.5);
+        }
+        
+        .contact-btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: transparent;
+            border: 1px solid rgba(118, 255, 3, 0.3);
+            border-radius: 8px;
+            color: var(--accent);
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+        
+        .contact-btn:hover {
+            background: rgba(118, 255, 3, 0.1);
+            border-color: var(--accent);
+        }
+        
+        .action-btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border-radius: 8px;
+            color: black;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin: 15px;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 0 20px rgba(0, 200, 83, 0.4);
+            letter-spacing: 1px;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 30px rgba(118, 255, 3, 0.8);
+            background: linear-gradient(45deg, var(--accent), var(--primary));
+        }
+        
+        .tool-category {
+            margin: 40px 0 20px;
+            color: var(--accent);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 24px;
+            text-align: left;
+            border-bottom: 1px solid rgba(118, 255, 3, 0.3);
+            padding-bottom: 10px;
+        }
+        
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+            border-top: 1px solid rgba(118, 255, 3, 0.1);
+            color: rgba(224, 224, 224, 0.6);
+            font-size: 14px;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+        
+        @media (max-width: 768px) {
+            .welcome-message {
+                font-size: 24px;
+            }
+            
+            .action-btn {
+                padding: 12px 20px;
+                font-size: 16px;
+            }
+            
+            .logo {
+                font-size: 22px;
+            }
+            
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background image -->
+    <div class="bg-overlay"></div>
+    
+    <!-- Matrix animation overlay -->
+    <canvas id="matrix" class="matrix-overlay"></canvas>
+    
+    <div class="container">
+        <header>
+            <div class="logo">— 𝙋𝙍𝙊𝙁𝙀𝙎𝙎𝙊𝙍<span>-𝙋𝘼𝙍𝙄</span></div>
+        </header>
+        
+        <section class="welcome-section">
+            <h2 class="welcome-message">WELCOME TO <span>PROFESSOR-HACKER TOOLS</span></h2>
+            <p class="access-message">All tools are directly accessible. No login required.</p>
+            
+            <div class="owner-info">
+                <img src="https://i.ibb.co/43GDGgJ/Screenshot-20250824-013616-Instagram.jpg" alt="Owner" class="owner-image">
+                <a href="https://wa.me/923237533251" class="contact-btn" target="_blank">
+                    CONTACT OWNER FOR SUPPORT
+                </a>
+            </div>
+        </section>
+        
+        <h3 class="tool-category">SIM DATABASES</h3>
+        <div class="tools-grid">
+            <button class="action-btn" id="simDatabaseBtn1">PROFESSOR SIM DATABASE 1</button>
+            <button class="action-btn" id="simDatabaseBtn2">PROFESSOR SIM DATABASE 2</button>
+            <button class="action-btn" id="simDatabaseBtn3">PROFESSOR SIM DATABASE 3</button>
+        </div>
+        
+        <h3 class="tool-category">MESSAGING TOOLS</h3>
+        <div class="tools-grid">
+            <button class="action-btn" id="smsBomberBtn">PROFESSOR SMS BOMBER</button>
+            <button class="action-btn" id="pariWhatsappBomberBtn">PARI BOMBER FOR WHATSAPP</button>
+        </div>
+        
+        <h3 class="tool-category">INFORMATION GATHERING</h3>
+        <div class="tools-grid">
+            <button class="action-btn" id="sourceExtractorBtn">PROFESSOR SOURCE EXTRACTOR</button>
+            <button class="action-btn" id="ipInfoBtn">PROFESSOR IP INFO</button>
+            <button class="action-btn" id="aiBtn">PROFESSOR AI</button>
+        </div>
+        
+        <h3 class="tool-category">ANDROID TOOLS</h3>
+        <div class="tools-grid">
+            <button class="action-btn" id="androidHackBtn">PROFESSOR ANDROID HACK</button>
+            <button class="action-btn" id="allAndroidHacksBtn">ALL BEST ANDROID HACKS</button>
+        </div>
+        
+        <h3 class="tool-category">WI-FI HACKING</h3>
+        <div class="tools-grid">
+            <button class="action-btn" id="wifiHackBtn">COMPLETE WI-FI HACKING COURSE</button>
+        </div>
+        
+        <h3 class="tool-category">WHATSAPP TOOLS</h3>
+        <div class="tools-grid">
+            <button class="action-btn" id="whatsappHack1Btn">WHATSAPP HACK 1</button>
+            <button class="action-btn" id="whatsappHack2Btn">WHATSAPP HACK 2</button>
+            <button class="action-btn" id="whatsappHack3Btn">WHATSAPP HACK 3</button>
+            <button class="action-btn" id="whatsappHack4Btn">WHATSAPP HACK 4</button>
+            <button class="action-btn" id="whatsappBan1Btn">WHATSAPP BAN 1</button>
+            <button class="action-btn" id="whatsappBan2Btn">WHATSAPP BAN 2</button>
+            <button class="action-btn" id="whatsappBan3Btn">WHATSAPP BAN 3</button>
+            <button class="action-btn" id="whatsappBanAllBtn">WHATSAPP BAN ALL WORKING TRICKS</button>
+        </div>
+        
+        <h3 class="tool-category">OTHER HACKING TOOLS</h3>
+        <div class="tools-grid">
+            <button class="action-btn" id="galleryHackBtn">GALLERY HACK</button>
+            <button class="action-btn" id="otpHackBtn">OTP HACK</button>
+            <button class="action-btn" id="facebookHackBtn">FACEBOOK HACK</button>
+            <button class="action-btn" id="facebookBanBtn">FACEBOOK BAN</button>
+            <button class="action-btn" id="smsHackBtn">SMS HACK</button>
+            <button class="action-btn" id="tiktokHackBtn">TIKTOK HACK</button>
+        </div>
+        
+        <h3 class="tool-category">TERMUX TOOLS</h3>
+        <div class="tools-grid">
+            <button class="action-btn" id="termuxAppBtn">TERMUX APP</button>
+            <button class="action-btn" id="termuxCommandsBtn">TERMUX ALL COMMANDS</button>
+            <button class="action-btn" id="tigerVirusBtn">TIGER VIRUS TERMUX TOOL</button>
+            <button class="action-btn" id="blackbirdInfoBtn">BLACKBIRD INFORMATION GET TOOL</button>
+            <button class="action-btn" id="termuxDangerousBtn">TERMUX DANGEROUS TOOLS</button>
+            <button class="action-btn" id="termuxVirusBtn">TERMUX VIRUS</button>
+            <button class="action-btn" id="infoGetBtn">INFO GET TERMUX TOOL</button>
+            <button class="action-btn" id="termuxResetBtn">TERMUX RESET TOOL</button>
+            <button class="action-btn" id="autoInstallBtn">AUTO INSTALL TERMUX TOOL</button>
+            <button class="action-btn" id="websiteDownBtn">WEBSITE DOWN TERMUX TOOL</button>
+            <button class="action-btn" id="allInOneBtn">ALL IN ONE TERMUX TOOL</button>
+            <button class="action-btn" id="ipHackBtn">IP HACK TERMUX TOOL</button>
+            <button class="action-btn" id="metasploitBtn">METASPLOIT IN TERMUX</button>
+        </div>
+        
+        <h3 class="tool-category">OTHER RESOURCES</h3>
+        <div class="tools-grid">
+            <button class="action-btn" id="youtubeTimeBtn">YOUTUBE TIME WATCH</button>
+            <button class="action-btn" id="whoIAmBtn">WHO I AM</button>
+        </div>
+        
+        <footer>
+            <p>© 2023 — 𝙋𝙍𝙊𝙁𝙀𝙎𝙎𝙊𝙍-𝙋𝘼𝙍𝙄 SECURE SYSTEMS. All rights reserved.</p>
+            <p style="margin-top: 5px;">Advanced Security Protocol v3.7.2</p>
+        </footer>
+    </div>
+
+    <script>
+        // Matrix background animation
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+        
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        
+        const katakana = 'アァカサタナハマヤャラワガザダバパイィキシチニヒミリヰギジヂビピウゥクスツヌフムユュルグズブヅプエェケセテネヘメレヱゲゼデベペオォコソトノホモヨョロヲゴゾドボポヴッン';
+        const latin = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        const nums = '0123456789';
+        
+        const alphabet = katakana + latin + nums;
+        
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+        
+        const rainDrops = [];
+        
+        for (let x = 0; x < columns; x++) {
+            rainDrops[x] = 1;
+        }
+        
+        const draw = () => {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.fillStyle = '#00c853';
+            ctx.font = fontSize + 'px monospace';
+            
+            for (let i = 0; i < rainDrops.length; i++) {
+                const text = alphabet.charAt(Math.floor(Math.random() * alphabet.length));
+                ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
+                
+                if (rainDrops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    rainDrops[i] = 0;
+                }
+                rainDrops[i]++;
+            }
+        };
+        
+        setInterval(draw, 30);
+        
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tool buttons
+            const simDatabaseBtn1 = document.getElementById('simDatabaseBtn1');
+            const simDatabaseBtn2 = document.getElementById('simDatabaseBtn2');
+            const simDatabaseBtn3 = document.getElementById('simDatabaseBtn3');
+            const smsBomberBtn = document.getElementById('smsBomberBtn');
+            const sourceExtractorBtn = document.getElementById('sourceExtractorBtn');
+            const ipInfoBtn = document.getElementById('ipInfoBtn');
+            const aiBtn = document.getElementById('aiBtn');
+            const androidHackBtn = document.getElementById('androidHackBtn');
+            const pariWhatsappBomberBtn = document.getElementById('pariWhatsappBomberBtn');
+            const wifiHackBtn = document.getElementById('wifiHackBtn');
+            const whatsappHack1Btn = document.getElementById('whatsappHack1Btn');
+            const whatsappHack2Btn = document.getElementById('whatsappHack2Btn');
+            const whatsappHack3Btn = document.getElementById('whatsappHack3Btn');
+            const whatsappHack4Btn = document.getElementById('whatsappHack4Btn');
+            const whatsappBan1Btn = document.getElementById('whatsappBan1Btn');
+            const whatsappBan2Btn = document.getElementById('whatsappBan2Btn');
+            const whatsappBan3Btn = document.getElementById('whatsappBan3Btn');
+            const galleryHackBtn = document.getElementById('galleryHackBtn');
+            const otpHackBtn = document.getElementById('otpHackBtn');
+            const facebookHackBtn = document.getElementById('facebookHackBtn');
+            const facebookBanBtn = document.getElementById('facebookBanBtn');
+            const smsHackBtn = document.getElementById('smsHackBtn');
+            const tiktokHackBtn = document.getElementById('tiktokHackBtn');
+            const termuxAppBtn = document.getElementById('termuxAppBtn');
+            const termuxCommandsBtn = document.getElementById('termuxCommandsBtn');
+            const tigerVirusBtn = document.getElementById('tigerVirusBtn');
+            const blackbirdInfoBtn = document.getElementById('blackbirdInfoBtn');
+            const termuxDangerousBtn = document.getElementById('termuxDangerousBtn');
+            const termuxVirusBtn = document.getElementById('termuxVirusBtn');
+            const infoGetBtn = document.getElementById('infoGetBtn');
+            const termuxResetBtn = document.getElementById('termuxResetBtn');
+            const autoInstallBtn = document.getElementById('autoInstallBtn');
+            const websiteDownBtn = document.getElementById('websiteDownBtn');
+            const allInOneBtn = document.getElementById('allInOneBtn');
+            const ipHackBtn = document.getElementById('ipHackBtn');
+            const metasploitBtn = document.getElementById('metasploitBtn');
+            const youtubeTimeBtn = document.getElementById('youtubeTimeBtn');
+            const allAndroidHacksBtn = document.getElementById('allAndroidHacksBtn');
+            const whatsappBanAllBtn = document.getElementById('whatsappBanAllBtn');
+            const whoIAmBtn = document.getElementById('whoIAmBtn');
+            
+            // Tool button functionalities
+            
+            // SIM Database buttons
+            simDatabaseBtn1.addEventListener('click', function() {
+                window.location.href = 'https://sim-database-xorm.vercel.app/';
+            });
+            
+            simDatabaseBtn2.addEventListener('click', function() {
+                window.location.href = 'https://sim-database-1.vercel.app/';
+            });
+            
+            simDatabaseBtn3.addEventListener('极速赛车开奖结果历史记录', function() {
+                window.location.href = 'https://sim-database-3.vercel.app/';
+            });
+            
+            // SMS Bomber button
+            smsBomberBtn.addEventListener('click', function() {
+                window.location.href = 'https://sms-boomer.vercel.app/';
+            });
+            
+            // Source Extractor button
+            sourceExtractorBtn.addEventListener('click', function() {
+                window.location.href = 'https://source-code-3hs极速赛车开奖结果历史记录.vercel.app/';
+            });
+            
+            // IP Info button
+            ipInfoBtn.addEventListener('click', function() {
+                window.location.href = 'https://professor-ip-info-3rq6.vercel.app/';
+            });
+            
+            // AI button
+            aiBtn.addEventListener('click', function() {
+                window.location.href = 'https://professor-ai-i76f.vercel.app/';
+            });
+            
+            // Android Hack button
+            androidHackBtn.addEventListener('click', function() {
+                window.location.href = 'https://www.mediafire.com/file/mcme9xfd6极速赛车开奖结果历史记录h53bex/ANDROID.apk/file';
+            });
+            
+            // PARI WhatsApp Bomber button
+            pariWhatsappBomberBtn.addEventListener('click', function() {
+                window.location.href = 'https://www.mediafire.com/file/67qtoa1e9vuc12a/PARI_BOMBER_FOR_WHATSAPP.apk/file';
+            });
+            
+            // WiFi Hack button
+            wifiHackBtn.addEventListener('click', function() {
+                window.location.href = 'https://www.mediafire.com/file/v9vvpvgefv2qyny/Complete_WiFi_Hacking_Course_Beginner_to_Advanced_%2540TechieGamer.zip/file';
+            });
+            
+            // WhatsApp Hack buttons
+            whatsapp极速赛车开奖结果历史记录Hack1Btn.addEventListener('click', function() {
+                window.location.href = 'https://www.mediafire.com/file/gdojmjkz6vtpam9/WHATSAPP_HACK_METHOD.mp4/file';
+            });
+            
+            whatsappHack2Btn.addEventListener('click', function() {
+                window.location.href = 'https://www.mediafire.com/file/ze6oxo5ywb4u4ni/WHATSAPP_HACK_NEW_METHOD.zip/file';
+            });
+            
+            whatsappHack3Btn.addEventListener('click', function() {
+                window.location.href = 'https://www.mediafire.com/file/gdojmjkz6vtpam9/WHATSAPP_HACK_METHOD.mp4/file';
+            });
+            
+            whatsappHack4Btn.addEventListener('click', function() {
+                window.location.href = 'https://www.mediafire.com/file/lvp9quper9upcl1/Whatsapp_Hack.7z/file';
+            });
+            
+            // WhatsApp Ban buttons
+            whatsappBan1Btn.addEventListener('click', function() {
+                window.location.href = 'https://www.mediafire.com/file/p9fw2sv65xykfnk/Whatsapp_b4极速赛车开奖结果历史记录n.pdf/file';
+            });
+            
+            whatsappBan2Btn.addEventListener('click', function() {
+                window.location.href = '极速赛车开奖结果历史记录https://www.mediafire.com/file/aqyd4fn9wwoemf4/WhatsApp_ban.apk/file';
+            });
+            
+            whatsappBan3Btn.addEventListener('click', function() {
+                window.location.href = 'https://www.mediafire.com/file/4nbt089wu6kwg3s/Wpban.apk/file';
+            });
+            
+            // Gallery Hack button
+            galleryHackBtn.addEventListener('click', function() {
+                window.location.href = 'https://www.mediafire.com/file/7whxsioi2eztb6j/GALLERYHACK.7z/file';
+            });
+            
+            // OTP Hack button
+            otpHackBtn.addEventListener('click', function() {
+                window.location.href = 'https://www.mediafire.com/file/rugzvbp7f3gqb9v/%25F0%259D%2590%258E%25F0%259D%2590%2593%25F0%259D%2590%258F_%25F0%259D%2590%2587%25F0%259D%25';
+            });
+            
+            // Facebook Hack button
+            facebookHackBtn.addEventListener('click', function() {
+                window.location.href = 'https://www.mediafire.com/file/c5jfxpbxw2sqwa5/FACEBOOK_HACK_%25281%2529.zip/file';
+            });
+            
+            // Facebook Ban button
+            facebookBanBtn.addEventListener('click', function() {
+                window.location.href = 'https://www.mediafire.com/file/vpbztcpnumwtska/FACEBOOK_BAN_METHOD.txt/file';
+            });
+            
+            // SMS Hack button
+            smsHackBtn.addEventListener('click', function() {
+                window.location.href = 'https://www.mediafire.com/file/5eyag0p40qirqym/SMS_Hack.7z/file';
+            });
+            
+            // TikTok Hack button
+            tiktokHackBtn.addEventListener('click', function() {
+                window.location.href = 'https://www.mediafire.com/file/v6gh2fxfzyrsviy/TikTok_Hack.7z/file';
+            });
+            
+            // Termux App button
+            termuxAppBtn.addEventListener('click', function() {
+                window.location.href = 'https://www.mediafire.com/file/v3bte46lpuqwbp3/Termux_0.118.0.apk/file';
+            });
+            
+            // Termux Commands button
+            termuxCommandsBtn.addEventListener('click', function() {
+                window.location.href = 'https://drive.google.com/file/d/1MvEa2xRejZ8kdP60y极速赛车开奖结果历史记录VHPwSRLstpczMMJ/view?usp=drivesdk';
+            });
+            
+            // Tiger Virus button
+            tigerVirusBtn.addEventListener('click', function() {
+                window.location.href = 'https://drive.google.com/file/d/1NQ5n9n1J7nG4v2Vy9z5y8jK7X6M/view?usp=drivesdk';
+            });
+            
+            // Blackbird Info button
+            blackbirdInfoBtn.addEventListener('click', function() {
+                window.location.href = 'https://drive.google.com/file/d/1NOySo2DyRyqhoXVR2qqlRFuCnITk3/view?usp=drivesdk';
+            });
+            
+            // Termux Dangerous Tools button
+            termuxDangerousBtn.addEventListener('click', function() {
+                window.location.href = 'https://drive.google.com/file/d/1NTIp2tiL8E-a0X_zJ4D_y29eirFAbUcd/view?usp=drivesdk';
+            });
+            
+            // Termux Virus button
+            termuxVirusBtn.addEventListener('click', function() {
+                window.location.href = 'https://drive.google.com/file/d/1MoarHYsi9fzhVyJ8byZw34K_G9iSK-j/view?usp=drivesdk';
+            });
+            
+            // Info Get button
+            infoGetBtn.addEventListener('click', function() {
+                window.location.href = 'https://drive.google.com/file/d/1MxkFUZzlr极速赛车开奖结果历史记录Kv_Fmb9EI0FEhP2rRcLYsdb/view?usp极速赛车开奖结果历史记录=drivesdk';
+            });
+            
+            // Term极速赛车开奖结果历史记录ux Reset button
+            termuxResetBtn.addEventListener('click', function() {
+                window.location.href = 'https://drive.google.com/file/d/1NU9OTufkaGNwZs2ZA6vQdV_TpYOEb3Ph/view?usp=drivesdk';
+            });
+            
+            // Auto Install button
+            autoInstallBtn.addEventListener('click', function() {
+                window.location.href = 'https://drive.google.com/file/d/1NJqNLfiRbIrYDa37o42FVrPXiy5极速赛车开奖结果历史记录SxDaU/view?usp=drivesdk';
+            });
+            
+            // Website Down button
+            websiteDownBtn.addEventListener('click', function() {
+                window.location.href = 'https://drive.google.com/file/d/1MhRtTdeefkurisVaUh1N4dIO2diRAlRs/view?usp=drivesdk';
+            });
+            
+            // All In One button
+            allInOneBtn.addEventListener('click', function() {
+                window.location.href = 'https://drive.google.com/file/d/1NOCsX4eTITjfxwj6WcWnD27bSASTvKRZ/view?usp=drivesdk';
+            });
+            
+            // IP Hack button
+            ipHackBtn.addEventListener('click', function() {
+                window.location.href = 'https://drive.google.com/file/d/1MwFv-mD7EQbmNKUrgS5A_p3B_TPvFczC/view?usp=drivesdk';
+            });
+            
+            // Metasploit button
+            metasploitBtn.addEventListener('click', function() {
+                window.location.href = 'https://drive.google.com/file/d/1M-C-0vRUbdF6pSE2rNYFZVP6GzlCRJ/view?usp=drivesdk';
+            });
+            
+            // YouTube Time button
+            youtubeTimeBtn.addEventListener('click', function() {
+                window.location.href = 'https://watch-time-woad.vercel.app';
+            });
+            
+            // All Android Hacks button
+            allAndroidHacksBtn.addEventListener('click', function() {
+                window.location.href = 'https://online-web-xi.vercel.app/#apps';
+            });
+            
+            // WhatsApp Ban All button
+            whatsappBanAllBtn.addEventListener('click', function() {
+                window.location.href = 'https://tricks-3rvc.vercel.app';
+            });
+            
+            // Who I Am button
+            whoIAmBtn.addEventListener('click', function() {
+                window.location.href = 'https://profile-5o6g.vercel.app/';
+            });
+        });
+    </script>
+</body>
+</html>
